@@ -21,12 +21,10 @@ import { categoriasDisponiveis } from "../Dados/data";
 import { produtosIniciais } from "../Dados/dadosProdutos";
 
 function CadastrodeProdutos() {
-  // 1. ESTADOS (Memória)
   const [nome, setNome] = React.useState("");
   const [categoria, setCategoria] = React.useState("");
   const [listaProdutos, setListaProdutos] = React.useState(produtosIniciais);
 
-  // 2. FUNÇÕES DE MANIPULAÇÃO (Handlers)
   function mudarNome(event) {
     setNome(event.target.value);
   }
@@ -49,15 +47,38 @@ function CadastrodeProdutos() {
   }
 
   return (
-    <Container maxWidth="md" sx={{ mt: 5 }}>
-      <Grid container spacing={4}>
-        {/* COLUNA 1: FORMULÁRIO */}
+    <Container
+      maxWidth="lg"
+      sx={{
+        mt: 8,
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <Grid
+        container
+        spacing={6}
+        justifyContent="center"
+        alignItems="flex-start"
+        sx={{ maxWidth: 1100 }}
+      >
+        {/* FORMULÁRIO */}
         <Grid item xs={12} md={5}>
-          <Paper sx={{ p: 3 }}>
-            <Typography variant="h6" gutterBottom>
-              Cadastrar Novo
+          <Paper
+            elevation={6}
+            sx={{
+              p: 4,
+              borderRadius: 4,
+            }}
+          >
+            <Typography
+              variant="h6"
+              sx={{ fontWeight: "bold", mb: 3 }}
+            >
+              Cadastrar Novo Produto
             </Typography>
-            <Stack spacing={2}>
+
+            <Stack spacing={3}>
               <TextField
                 label="Nome do Produto"
                 value={nome}
@@ -84,8 +105,23 @@ function CadastrodeProdutos() {
 
               <Button
                 variant="contained"
+                size="large"
                 onClick={adicionarProduto}
                 disabled={nome === "" || categoria === ""}
+                sx={{
+                  py: 1.6,
+                  borderRadius: 3,
+                  fontWeight: "bold",
+                  textTransform: "none",
+                  backgroundColor: "#ec407a",
+                  "&:hover": {
+                    backgroundColor: "#d81b60",
+                  },
+                  "&.Mui-disabled": {
+                    backgroundColor: "#f8bbd0",
+                    color: "#fff",
+                  },
+                }}
               >
                 Adicionar à Lista
               </Button>
@@ -93,20 +129,37 @@ function CadastrodeProdutos() {
           </Paper>
         </Grid>
 
-        {/* COLUNA 2: LISTA */}
-        <Grid item xs={12} md={7}>
-          <Typography variant="h6" gutterBottom>
+        {/* LISTA */}
+        <Grid item xs={12} md={6}>
+          <Typography
+            variant="h6"
+            sx={{ fontWeight: "bold", mb: 2 }}
+          >
             Produtos no Sistema
           </Typography>
-          <Paper sx={{ maxHeight: 400, overflow: "auto" }}>
+
+          <Paper
+            elevation={4}
+            sx={{
+              maxHeight: 450,
+              overflow: "auto",
+              borderRadius: 4,
+            }}
+          >
             <List>
               {listaProdutos.map(function (prod) {
                 return (
                   <React.Fragment key={prod.id}>
                     <ListItem>
                       <ListItemText
-                        primary={prod.nome}
-                        secondary={"Categoria: " + prod.categoria}
+                        primary={
+                          <Typography fontWeight={600}>
+                            {prod.nome}
+                          </Typography>
+                        }
+                        secondary={
+                          "Categoria: " + prod.categoria
+                        }
                       />
                     </ListItem>
                     <Divider />
