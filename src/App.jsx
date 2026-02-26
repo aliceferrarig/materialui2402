@@ -7,18 +7,23 @@ import ExemploUseState from "./Components/ExemploUseState";
 import ContadorEstoque from "./Components/ContadorEstoque";
 import MonitorEstoque from "./Components/MonitorEstoque";
 import CronometroSimples from "./Components/CronometroSimples";
+import CadastroCliente from "./Components/CadastroCliente";
+
+
 function App() {
   return (
     <>
-      <Formcadastro />
-      <Quantidade />
-      <FormPreferencias />
-      <FormConfiguracoes />
-      <CadastrodeProdutos />
-      <ExemploUseState />
+      {/* <Formcadastro /> */}
+      {/* <Quantidade /> */}
+      {/* <FormPreferencias /> */}
+      {/* <FormConfiguracoes /> */}
+      {/* <CadastrodeProdutos /> */}
+      {/* <ExemploUseState />
       <ContadorEstoque />
       <MonitorEstoque />
-      <CronometroSimples />
+      {/* <CronometroSimples /> */}
+      <CadastroCliente />
+     
     </>
   );
 }

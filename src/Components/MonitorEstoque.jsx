@@ -1,12 +1,18 @@
 import React from "react";
 import { Button, Typography, Box, Paper, Stack } from "@mui/material";
+import Swal from "sweetalert2";
 
 function MonitorEstoque() {
   const [quantidade, setQuantidade] = React.useState(0);
 
   React.useEffect(function () {
-    if (quantidade === 0) {
-      alert("Atenção: O estoque acabou!");
+    if (quantidade === -10) {
+      Swal.fire({
+             icon: "warning",
+             title: "Estoque zerado",
+             text: "Você não pode remover mais itens.",
+             confirmButtonColor: "#fbc02d",
+           });
     }
   }, [quantidade]);
 

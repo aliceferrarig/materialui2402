@@ -1,5 +1,6 @@
 import React from "react";
 import { Button, Typography, Container, Paper, Stack, Box } from "@mui/material";
+import Swal from "sweetalert2";
 
 function ContadorEstoque() {
   const [quantidade, setQuantidade] = React.useState(0);
@@ -12,7 +13,12 @@ function ContadorEstoque() {
     if (quantidade > 0) {
       setQuantidade(quantidade - 1);
     } else {
-      alert("Estoque já está zerado!");
+      Swal.fire({
+        icon: "warning",
+        title: "Estoque zerado",
+        text: "Você não pode remover mais itens.",
+        confirmButtonColor: "#fbc02d",
+      });
     }
   }
 
